@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Backend — 8-Month Roadmap Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#171009;
+    --bg-2:#1D1510;
+    --surface:#241A13;
+    --surface-2:#2C2018;
+    --border:#3E2E20;
+    --border-soft:#2F2318;
+    --text:#F4E9DA;
+    --text-muted:#B7A28A;
+    --text-faint:#7D6A56;
+    --amber:#E8A33D;
+    --amber-dim:#C4863A;
+    --sage:#8FA97C;
+    --sage-dim:#5F7A50;
+    --clay:#C4622D;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(232,163,61,0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(143,169,124,0.06), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{color:inherit;}
+
+  .shell{ display:grid; grid-template-columns:240px 1fr; max-width:1280px; margin:0 auto; }
+  @media (max-width:900px){ .shell{ grid-template-columns:1fr; } }
+
+  .sidebar{
+    position:sticky; top:0; align-self:start; height:100vh; padding:28px 18px;
+    border-right:1px solid var(--border-soft);
+    display:flex; flex-direction:column; gap:22px; overflow-y:auto;
+  }
+  @media (max-width:900px){
+    .sidebar{ position:static; height:auto; border-right:none; border-bottom:1px solid var(--border-soft);
+      flex-direction:row; align-items:center; overflow-x:auto; padding:14px 16px; gap:14px; }
+    .sidebar .brand, .sidebar .cup-wrap{ display:none; }
+  }
+  .brand{ display:flex; flex-direction:column; gap:2px; }
+  .brand .k{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); }
+  .brand .t{ font-weight:700; font-size:19px; letter-spacing:-0.01em; }
+
+  .cup-wrap{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:10px 0 4px; }
+  .cup-pct{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:22px; color:var(--amber); }
+  .cup-label{ font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.12em; }
+
+  .navlist{ display:flex; flex-direction:column; gap:3px; }
+  @media (max-width:900px){ .navlist{ flex-direction:row; } }
+  .navlink{ display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:9px;
+    font-size:13.5px; color:var(--text-muted); text-decoration:none; white-space:nowrap;
+    border:1px solid transparent; transition:background .15s, color .15s, border-color .15s; }
+  .navlink:hover{ background:var(--surface); color:var(--text); }
+  .navlink .dot{ width:8px; height:8px; border-radius:50%; background:var(--border); flex-shrink:0;
+    transition:background .2s, box-shadow .2s; }
+  .navlink .dot.done{ background:var(--sage); box-shadow:0 0 0 3px rgba(143,169,124,0.18); }
+  .navlink .dot.partial{ background:var(--amber); box-shadow:0 0 0 3px rgba(232,163,61,0.18); }
+  .navlink .pct{ margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--text-faint); }
+
+  .reset-btn{ margin-top:auto; font-family:'JetBrains Mono',monospace; font-size:11px;
+    color:var(--text-faint); background:none; border:1px solid var(--border-soft);
+    border-radius:8px; padding:8px 10px; cursor:pointer; text-align:left; }
+  .reset-btn:hover{ color:var(--clay); border-color:var(--clay); }
+  @media (max-width:900px){ .reset-btn{ display:none; } }
+
+  main{ padding:0 0 120px; min-width:0; }
+
+  .hero{ padding:64px 44px 40px; border-bottom:1px solid var(--border-soft); position:relative; overflow:hidden; }
+  @media (max-width:640px){ .hero{ padding:40px 20px 28px; } }
+  .hero-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--amber-dim); margin-bottom:14px; }
+  .hero h1{ font-size:clamp(30px,4.4vw,46px); line-height:1.06; margin:0 0 14px; letter-spacing:-0.01em; max-width:760px; }
+  .hero h1 em{ font-style:normal; color:var(--amber); }
+  .hero p.sub{ color:var(--text-muted); max-width:560px; font-size:15.5px; margin:0 0 28px; }
+  .hero-stats{ display:flex; gap:34px; flex-wrap:wrap; }
+  .stat{ display:flex; flex-direction:column; gap:2px; }
+  .stat b{ font-family:'JetBrains Mono',monospace; font-size:24px; color:var(--text); }
+  .stat span{ font-size:11.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.1em; }
+
+  .cup-hero{ position:absolute; right:44px; top:50%; transform:translateY(-50%); width:150px; height:150px; }
+  @media (max-width:900px){ .cup-hero{ display:none; } }
+
+  .section{ padding:52px 44px; border-bottom:1px solid var(--border-soft); }
+  @media (max-width:640px){ .section{ padding:36px 20px; } }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
+  .section-head h2{ font-size:22px; margin:0; letter-spacing:-0.01em; }
+  .section-head .num{ font-family:'JetBrains Mono',monospace; color:var(--amber-dim); font-weight:600; margin-right:10px; }
+  .section-progress{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-faint); }
+  .section-goal{ color:var(--text-muted); font-size:14.5px; margin:-10px 0 26px; max-width:680px; }
+  .section-goal b{ color:var(--text); font-weight:600; }
+
+  .card{ background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius);
+    padding:22px 24px; margin-bottom:16px; transition:border-color .15s, background .15s; }
+  .card.done{ border-color:rgba(143,169,124,0.45); background:linear-gradient(180deg, rgba(143,169,124,0.06), rgba(143,169,124,0.02)); }
+  .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:12px; }
+  .card-title{ display:flex; flex-direction:column; gap:3px; }
+  .card-title .kicker{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--amber-dim); text-transform:uppercase; letter-spacing:.1em; }
+  .card-title h3{ margin:0; font-size:17px; font-weight:600; }
+
+  .toggle-btn{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600;
+    border-radius:8px; padding:9px 14px; cursor:pointer; white-space:nowrap;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-muted);
+    display:flex; align-items:center; gap:7px; flex-shrink:0; transition:all .15s; }
+  .toggle-btn:hover{ border-color:var(--amber-dim); color:var(--text); }
+  .toggle-btn .box{ width:13px; height:13px; border-radius:4px; border:1.5px solid var(--text-faint); flex-shrink:0; }
+  .toggle-btn.on{ background:rgba(143,169,124,0.14); border-color:var(--sage-dim); color:var(--sage); }
+  .toggle-btn.on .box{ background:var(--sage); border-color:var(--sage); position:relative; }
+  .toggle-btn.on .box::after{ content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:9px; color:#171009; }
+
+  .card p{ font-size:14px; color:var(--text-muted); margin:6px 0; }
+  .card .note{ font-size:13px; color:var(--text-faint); margin-top:10px; font-style:italic; }
+
+  pre.diagram{ font-family:'JetBrains Mono',monospace; font-size:12.5px; line-height:1.5;
+    background:var(--bg-2); border:1px solid var(--border-soft); border-radius:10px;
+    padding:16px 20px; margin:14px 0; overflow-x:auto; color:var(--amber); }
+
+  /* ---- Nested checklist tree (topics / sub-topics / sub-sub-topics) ---- */
+  .tree{ display:flex; flex-direction:column; gap:6px; margin:10px 0 4px; }
+  .tree.nested{ margin:6px 0 2px 12px; padding-left:14px; border-left:1px dashed var(--border); }
+  .mini-item{ display:flex; align-items:center; gap:10px; cursor:pointer; padding:7px 10px; border-radius:8px;
+    border:1px solid var(--border-soft); background:var(--bg-2); font-size:13.5px; color:var(--text-muted);
+    transition:all .15s; }
+  .mini-item:hover{ border-color:var(--amber-dim); }
+  .mini-item .box{ width:14px; height:14px; border-radius:4px; border:1.5px solid var(--text-faint); flex-shrink:0; position:relative; }
+  .mini-item.on{ color:var(--text); border-color:rgba(143,169,124,0.4); background:rgba(143,169,124,0.06); }
+  .mini-item.on .box{ background:var(--sage); border-color:var(--sage); }
+  .mini-item.on .box::after{ content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:9.5px; color:#171009; }
+  .mini-item.group{ font-weight:600; color:var(--text); background:var(--surface-2); }
+  .mini-item.group.on{ color:var(--sage); }
+  .mini-item.leaf{ font-weight:400; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+
+  table.ref{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.ref th, table.ref td{ text-align:left; padding:9px 12px; border-bottom:1px solid var(--border-soft); }
+  table.ref th{ font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--amber-dim); font-weight:600; }
+  table.ref td{ color:var(--text-muted); }
+
+  .progression{ display:flex; flex-direction:column; align-items:flex-start; gap:0; font-family:'JetBrains Mono',monospace; font-size:13.5px; }
+  .progression .step{ padding:8px 14px; background:var(--surface); border:1px solid var(--border-soft); border-radius:8px; color:var(--text); }
+  .progression .arrow{ color:var(--text-faint); padding:2px 0 2px 20px; }
+
+  footer{ padding:40px 44px 60px; color:var(--text-faint); font-size:12.5px; text-align:center; }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="k">Personal Tracker</span>
+      <span class="t">Java Backend Roadmap</span>
+    </div>
+
+    <div class="cup-wrap">
+      <svg width="70" height="70" viewBox="0 0 100 100" id="sidebarCup">
+        <defs><clipPath id="cupClipSide"><path d="M22 26 L78 26 L72 82 Q72 90 50 90 Q28 90 28 82 Z"/></clipPath></defs>
+        <path d="M22 26 L78 26 L72 82 Q72 90 50 90 Q28 90 28 82 Z" fill="none" stroke="#3E2E20" stroke-width="3"/>
+        <rect id="sideBrewFill" x="20" y="26" width="60" height="0" fill="#C4863A" clip-path="url(#cupClipSide)"/>
+        <path d="M78 34 Q94 34 94 48 Q94 62 78 60" fill="none" stroke="#3E2E20" stroke-width="3"/>
+      </svg>
+      <div class="cup-pct" id="sidebarPct">0%</div>
+      <div class="cup-label">Brewed</div>
+    </div>
+
+    <nav class="navlist" id="navList"></nav>
+    <button class="reset-btn" id="resetBtn">↺ Reset all progress</button>
+  </aside>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-eyebrow">// 8-month practical roadmap</div>
+      <h1>From Core Java<br>to a <em>production-oriented</em><br>backend + AI engineer.</h1>
+      <p class="sub">Every topic, sub-topic, and sub-sub-topic below has its own button — click as you finish, down to the smallest item. Progress is saved automatically.</p>
+      <div class="hero-stats">
+        <div class="stat"><b id="statMonths">0/8</b><span>Months Brewed</span></div>
+        <div class="stat"><b id="statItems">0/0</b><span>Checkpoints Cleared</span></div>
+        <div class="stat"><b id="statPct">0%</b><span>Overall Progress</span></div>
+      </div>
+      <svg class="cup-hero" viewBox="0 0 100 110">
+        <defs><clipPath id="cupClipHero"><path d="M18 22 L82 22 L75 88 Q75 98 50 98 Q25 98 25 88 Z"/></clipPath></defs>
+        <ellipse cx="50" cy="22" rx="32" ry="5" fill="#2C2018"/>
+        <rect id="heroBrewFill" x="16" y="22" width="68" height="0" fill="#E8A33D" clip-path="url(#cupClipHero)"/>
+        <path d="M18 22 L82 22 L75 88 Q75 98 50 98 Q25 98 25 88 Z" fill="none" stroke="#7D6A56" stroke-width="2.5"/>
+        <path d="M82 32 Q100 32 100 48 Q100 64 82 62" fill="none" stroke="#7D6A56" stroke-width="2.5"/>
+        <g id="steam" opacity="0.55">
+          <path d="M38 14 Q34 8 38 2" fill="none" stroke="#7D6A56" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 14 Q46 8 50 2" fill="none" stroke="#7D6A56" stroke-width="2" stroke-linecap="round"/>
+          <path d="M62 14 Q58 8 62 2" fill="none" stroke="#7D6A56" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="section" id="sec-target">
+      <div class="section-head"><h2><span class="num">◆</span>Final Target After 8 Months</h2><span class="section-progress" id="prog-target"></span></div>
+      <div class="tree" id="list-target"></div>
+    </section>
+
+    <section class="section" id="sec-overview">
+      <div class="section-head"><h2><span class="num">◆</span>Overall Roadmap</h2></div>
+      <table class="ref">
+        <thead><tr><th>Month</th><th>Main Focus</th><th>Major Project</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Core Java + DSA</td><td>Java Foundation Project</td></tr>
+          <tr><td>2</td><td>Java + SQL + JDBC + Git/Maven</td><td>JDBC project</td></tr>
+          <tr><td>3</td><td>REST + Hibernate + Spring Core</td><td>Spring fundamentals</td></tr>
+          <tr><td>4</td><td>Spring Boot + JPA</td><td>E-commerce API</td></tr>
+          <tr><td>5</td><td>Security + JWT + OAuth2 + Testing</td><td>Production backend</td></tr>
+          <tr><td>6</td><td>Docker + Redis + MongoDB + AWS</td><td>Deployed backend</td></tr>
+          <tr><td>7</td><td>Spring AI + RAG + Microservices</td><td>AI backend</td></tr>
+          <tr><td>8</td><td>Kafka + Linux + Jenkins + Terraform</td><td>Production AI system</td></tr>
+        </tbody>
+      </table>
+      <ul style="padding-left:16px; color:var(--text-muted); font-size:14px; margin-top:16px;">
+        <li>Important sequence adjustment: do not learn every technology equally deeply.</li>
+        <li>Do not wait until Month 6 to learn deployment. Start Git/GitHub and Maven in Month 2, Docker around Month 5/6, and deploy at least one small application as soon as you have a stable Spring Boot API.</li>
+        <li>Build projects continuously. The goal is implementation, not course completion.</li>
+      </ul>
+    </section>
+
+    <div id="monthsContainer"></div>
+
+    <section class="section" id="sec-final">
+      <div class="section-head"><h2><span class="num">◆</span>Final Project — AI-Powered E-commerce / Knowledge Platform</h2></div>
+      <div class="card">
+        <div class="card-title"><span class="kicker">Architecture</span><h3>System Architecture</h3></div>
+        <pre class="diagram">┌───────────────┐
+│    Client     │
+└───────┬───────┘
+        │
+        ▼
+┌───────────────┐
+│  API Gateway  │
+└───────┬───────┘
+        │
+┌───────────────┼───────────────┐
+▼               ▼               ▼
+User Service   Product Service  Order Service
+│               │               │
+▼               ▼               ▼
+MySQL          MySQL           MySQL
+                                │
+                                ▼
+                              Redis
+
+           ┌───────────────┐
+           │     Kafka     │
+           └───────┬───────┘
+                    │
+   ┌────────────────┼────────────────┐
+   ▼                ▼                ▼
+Notification    Analytics       AI Service
+                                     │
+                                     ▼
+                                    RAG
+                                     │
+                                     ▼
+                             Vector Database
+                                     │
+                                     ▼
+                                    LLM</pre>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="kicker">Infrastructure</span><h3>Deployment Pipeline</h3></div>
+        <pre class="diagram">AWS
+ │
+ ├── Compute
+ ├── Database
+ ├── Storage
+ └── Networking
+     ↑
+ Terraform
+
+GitHub
+ ↓
+Jenkins
+ ↓
+Build
+ ↓
+Test
+ ↓
+Docker
+ ↓
+Deploy</pre>
+      </div>
+    </section>
+
+    <section class="section" id="sec-daily">
+      <div class="section-head"><h2><span class="num">◆</span>Your Daily System</h2></div>
+      <table class="ref">
+        <thead><tr><th>Activity</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>Java/Spring learning</td><td>2 hr</td></tr>
+          <tr><td>Coding/implementation</td><td>2 hr</td></tr>
+          <tr><td>DSA</td><td>1 hr</td></tr>
+          <tr><td>Revision</td><td>30 min</td></tr>
+          <tr><td>Project</td><td>1–2 hr</td></tr>
+        </tbody>
+      </table>
+      <ul style="padding-left:16px; color:var(--text-muted); font-size:14px; margin-top:14px;">
+        <li>If you can dedicate around 5–6 focused hours/day, use the schedule above as the baseline.</li>
+        <li>Do not interpret this as 7 hours of videos.</li>
+        <li>Your ratio should be approximately: 30% learning + 70% implementation.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="sec-weekly">
+      <div class="section-head"><h2><span class="num">◆</span>Weekly Schedule</h2></div>
+      <div class="card">
+        <p>Monday–Thursday: 2 hr Concept; 2 hr Code; 1 hr DSA</p>
+        <p>Friday: 1 hr Revision; 2 hr Project; 1 hr DSA; 1 hr Debugging</p>
+        <p>Saturday: 3–4 hr Project; 1 hr DSA; 1 hr Revision</p>
+        <p>Sunday: 1 hr Weekly revision; 1 hr DSA review; 2 hr Project; 30 min Notes; 30 min GitHub cleanup</p>
+        <p class="note">Sunday rule: Do not start a new topic.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sec-rule">
+      <div class="section-head"><h2><span class="num">◆</span>The Most Important Rule</h2></div>
+      <div class="card">
+        <p>For every technology, follow:</p>
+        <pre class="diagram">LEARN
+  ↓
+SMALL EXAMPLE
+  ↓
+BUILD FEATURE
+  ↓
+BUILD PROJECT
+  ↓
+EXPLAIN IT
+  ↓
+REVISE</pre>
+        <p class="note">Do not watch Spring Security, JWT, OAuth, and Testing courses passively. Instead: Learn Spring Security → Secure /users endpoint → Learn JWT → Implement login → Protect endpoints → Add roles → Write tests → Deploy.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sec-dsa">
+      <div class="section-head"><h2><span class="num">◆</span>DSA Should Run in Parallel</h2><span class="section-progress" id="prog-dsa"></span></div>
+      <div class="grid2" id="dsaGrid"></div>
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title"><span class="kicker">Target</span><h3>DSA Target</h3></div>
+        <p>Reasonable 8-month target: 250–350 well-understood problems</p>
+        <p>Easy → 100–130 &nbsp;·&nbsp; Medium → 130–180 &nbsp;·&nbsp; Hard → 20–30</p>
+        <p class="note">Quality &gt; quantity. Goal: do not aim merely for a problem count — aim to recognize patterns and solve a medium problem under interview pressure.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sec-knowledge">
+      <div class="section-head"><h2><span class="num">◆</span>Backend Knowledge You Must Not Skip</h2><span class="section-progress" id="prog-knowledge"></span></div>
+      <div class="grid2" id="knowledgeGrid"></div>
+      <p class="note" style="margin-top:10px;">These concepts make you much stronger than someone who simply knows 20 frameworks.</p>
+    </section>
+
+    <section class="section" id="sec-projects">
+      <div class="section-head"><h2><span class="num">◆</span>Project Strategy</h2></div>
+      <div class="grid2" id="projectGrid"></div>
+    </section>
+
+    <section class="section" id="sec-priority">
+      <div class="section-head"><h2><span class="num">◆</span>What to Prioritize</h2><span class="section-progress" id="prog-priority"></span></div>
+      <p class="section-goal">The roadmap contains many technologies. Do not give them equal importance.</p>
+      <div class="card"><div class="card-title"><span class="kicker">Tier 1</span><h3>Must Master</h3></div><div class="tree" id="list-tier1"></div></div>
+      <div class="card"><div class="card-title"><span class="kicker">Tier 2</span><h3>Strong Working Knowledge</h3></div><div class="tree" id="list-tier2"></div></div>
+      <div class="card"><div class="card-title"><span class="kicker">Tier 3</span><h3>Introduction + Project Experience</h3></div><div class="tree" id="list-tier3"></div></div>
+      <p class="note">Avoid becoming the person who has Spring Boot + Kafka + Redis + Kubernetes + Terraform + AI + AWS on a resume but cannot explain how a transaction works.</p>
+    </section>
+
+    <section class="section" id="sec-endstate">
+      <div class="section-head"><h2><span class="num">◆</span>Your 8-Month End State</h2></div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title"><span class="kicker">Progression</span><h3>Role Progression</h3></div>
+          <div class="progression">
+            <div class="step">Month 1 — Java Programmer</div><div class="arrow">↓</div>
+            <div class="step">Month 2 — Database-aware Java Developer</div><div class="arrow">↓</div>
+            <div class="step">Month 3 — Spring Developer</div><div class="arrow">↓</div>
+            <div class="step">Month 4 — Spring Boot Backend Developer</div><div class="arrow">↓</div>
+            <div class="step">Month 5 — Secure Backend Developer</div><div class="arrow">↓</div>
+            <div class="step">Month 6 — Deployable Backend Developer</div><div class="arrow">↓</div>
+            <div class="step">Month 7 — AI + Microservices Backend Developer</div><div class="arrow">↓</div>
+            <div class="step">Month 8 — Production-oriented Backend Engineer</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="kicker">Portfolio</span><h3>Portfolio Progression</h3></div>
+          <div class="progression">
+            <div class="step">CLI Application</div><div class="arrow">↓</div>
+            <div class="step">JDBC Application</div><div class="arrow">↓</div>
+            <div class="step">REST API</div><div class="arrow">↓</div>
+            <div class="step">E-Commerce Backend</div><div class="arrow">↓</div>
+            <div class="step">Secure + Tested Backend</div><div class="arrow">↓</div>
+            <div class="step">Docker + AWS Deployment</div><div class="arrow">↓</div>
+            <div class="step">AI + RAG</div><div class="arrow">↓</div>
+            <div class="step">Microservices + Kafka</div><div class="arrow">↓</div>
+            <div class="step">CI/CD + Terraform</div><div class="arrow">↓</div>
+            <div class="step">Production AI Backend</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <p style="font-size:15px; color:var(--text);">Do not think of Month 8 as "I have learned Java backend."<br>Think: <b style="color:var(--amber);">"I can design, build, test, secure, containerize, deploy, monitor, and explain a backend system."</b></p>
+        <p class="note">That is the real target. The roadmap keeps Java/Spring Boot backend skills dominant while using AI as an extension rather than letting it replace the fundamentals.</p>
+      </div>
+    </section>
+
+    <footer>Built from your 8-Month Practical Roadmap · Progress saved automatically</footer>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   Tree node = string (leaf) OR { label, children:[nodes] }
+   Week/project "blocks" = ordered list of:
+     {type:'topics', items:[nodes]}  -> checkable tree
+     {type:'diagram', text}          -> non-interactive ascii diagram
+     {type:'note', text}             -> non-interactive italic note
+     {type:'para', text}             -> non-interactive paragraph
+   ============================================================ */
+const finalTargets = [
+  "Build production-style REST APIs with Java + Spring Boot",
+  "Design relational databases",
+  "Work with JPA/Hibernate",
+  "Implement authentication/authorization using JWT + OAuth2",
+  "Write unit/integration tests",
+  "Dockerize applications",
+  "Use Redis for caching",
+  "Work with MongoDB when appropriate",
+  "Deploy applications to AWS",
+  "Understand microservice architecture",
+  "Build AI-powered backend services using Spring AI + RAG",
+  "Use Kafka for event-driven communication",
+  "Work comfortably in Linux",
+  "Build CI/CD pipelines using Jenkins",
+  "Understand Infrastructure as Code with Terraform",
+  "Explain your architecture in interviews",
+  "Have 3–4 strong backend projects on your resume"
+];
+
+const dsaPhases = [
+  { id:"foundation", range:"Months 1–2 — Foundation", items:["Arrays","Strings","Hashing","Two pointers","Sliding window","Binary search","Linked lists","Stack","Queue"] },
+  { id:"intermediate", range:"Months 3–4 — Intermediate", items:["Trees","BST","Heap","Recursion","Backtracking","Graphs","Greedy"] },
+  { id:"advanced", range:"Months 5–6 — Advanced", items:["Dynamic Programming","Graph algorithms","Union Find","Advanced binary search","Advanced trees"] },
+  { id:"interview", range:"Months 7–8 — Interview mode", items:["2–3 problems/day","Pattern recognition","Timed solving","Revisiting failed problems","Mock interviews"] }
+];
+
+const knowledgeCats = [
+  { id:"http", cat:"HTTP", items:["Request","Response","Headers","Cookies","Status Codes"] },
+  { id:"db", cat:"Databases", items:["Transactions","Indexes","Normalization","Locks","Isolation","Query optimization"] },
+  { id:"arch", cat:"Backend architecture", items:["Controller","Service","Repository","DTO","Entity","Mapper"] },
+  { id:"sec", cat:"Security", items:["Authentication","Authorization","JWT","OAuth2","Password hashing","CORS","CSRF"] },
+  { id:"dist", cat:"Distributed systems", items:["Caching","Messaging","Retries","Timeouts","Idempotency","Circuit breakers","Eventual consistency"] },
+  { id:"deploy", cat:"Deployment", items:["Linux","Docker","Networking","CI/CD","Cloud","Infrastructure"] }
+];
+
+const projectStrategy = [
+  { n:1, stack:"Java", title:"Expense Management System", tech:"Core Java; OOP; Collections; Exceptions; File I/O" },
+  { n:2, stack:"JDBC", title:"Banking / Inventory System", tech:"Java; SQL; JDBC; Maven; Git; DAO; Transactions" },
+  { n:3, stack:"Spring Boot", title:"E-Commerce Backend", tech:"Spring Boot; REST; JPA; MySQL; JWT; OAuth2; Testing; Redis; Docker; AWS" },
+  { n:4, stack:"Final", title:"AI-Powered Microservice Platform", tech:"Spring Boot; Microservices; Spring AI; RAG; Kafka; Redis; Docker; AWS; Linux; Jenkins; Terraform" }
+];
+
+const priorityTiers = {
+  tier1: ["Java","OOP","Collections","DSA","SQL","JDBC","HTTP","REST","Spring","Spring Boot","JPA/Hibernate","Git","Maven","Spring Security","JWT","Testing","Docker","AWS basics"],
+  tier2: ["Redis","MongoDB","Microservices","Kafka","Linux","CI/CD"],
+  tier3: ["Spring AI","RAG","Jenkins","Terraform","OAuth2","Advanced AWS"]
+};
+
+const months = [
+{
+  num:1, title:"Core Java + DSA", project:"Java Foundation Project",
+  goal:"Become genuinely comfortable writing Java without relying on Spring. Think naturally in terms of classes, objects, methods, data structures, exceptions, interfaces, and clean code.",
+  weeks:[
+    { id:"m1w1", title:"Week 1 — Java Fundamentals", blocks:[
+      { type:'topics', items:[
+        { label:"Syntax", children:["Variables","Primitive data types","Operators","Type casting","Input/output","if/else","switch","Loops","Arrays","Strings"] },
+        { label:"Practice", children:["Calculator","Number guessing game","Student grade calculator","Palindrome checker","Prime number checker","Frequency counter","Matrix operations"] }
+      ]},
+      { type:'note', text:"Rule: Every topic → write code. Do not only watch videos." }
+    ]},
+    { id:"m1w2", title:"Week 2 — OOP", blocks:[
+      { type:'topics', items:["Classes & Objects","Constructors","Encapsulation","Inheritance","Polymorphism","Abstraction","Interfaces","Method overloading","Method overriding","this and super","Access modifiers","static/final","Composition vs inheritance"] },
+      { type:'note', text:"Be able to explain: Why is composition often preferred over inheritance?" }
+    ]},
+    { id:"m1w3", title:"Week 3 — Advanced Core Java", blocks:[
+      { type:'topics', items:[
+        { label:"Core", children:["Exception handling","Custom exceptions","Collections Framework","Generics","ArrayList","LinkedList","HashMap","HashSet","TreeMap","TreeSet","PriorityQueue","Deque","Iterators","Comparable","Comparator","Lambda expressions","Functional interfaces","Stream API","Optional","Date/Time API"] },
+        { label:"Also learn", children:["Stack vs heap","JVM basics","JDK vs JRE vs JVM","Garbage collection","String pool","Wrapper classes","equals()","hashCode()"] }
+      ]}
+    ]},
+    { id:"m1w4", title:"Week 4 — Java + DSA", blocks:[
+      { type:'topics', items:[
+        { label:"Arrays", children:["Two pointers","Sliding window","Prefix sum","Hashing"] },
+        { label:"Strings", children:["Frequency","Anagrams","Substrings"] },
+        { label:"Linked List", children:["Reverse","Fast/slow pointer","Cycle detection"] },
+        "Stack/Queue","Binary Search","Recursion","Trees basics"
+      ]},
+      { type:'note', text:"Target: ~50–70 quality problems, focusing on patterns and understanding." }
+    ]}
+  ],
+  projectBlocks:[
+    { type:'para', text:"CLI application." },
+    { type:'topics', items:[
+      { label:"Features", children:["Add Expense","Delete Expense","Update Expense","View Expenses","Search Expenses","Category-wise expenses","Monthly summary","Save/load data"] },
+      { label:"Use", children:["OOP","Collections","Interfaces","Exceptions","File I/O","Streams"] }
+    ]}
+  ],
+  done:["Write Java comfortably","Explain OOP","Use Collections","Use Streams","Solve basic DSA","Build a CLI application"]
+},
+{
+  num:2, title:"SQL + JDBC + Git + Maven", project:"JDBC project",
+  goal:"Move from Java programmer to backend programmer.",
+  weeks:[
+    { id:"m2w5", title:"Week 5 — SQL", blocks:[
+      { type:'topics', items:[
+        { label:"Core concepts", children:["Database","Table","Row","Column","Primary key","Foreign key","Constraints"] },
+        { label:"Commands", children:["SELECT","INSERT","UPDATE","DELETE"] },
+        { label:"Clauses", children:["WHERE","ORDER BY","GROUP BY","HAVING","LIKE","BETWEEN","IN","DISTINCT"] }
+      ]}
+    ]},
+    { id:"m2w6", title:"Week 6 — Advanced SQL", blocks:[
+      { type:'topics', items:[
+        { label:"Joins", children:["INNER JOIN","LEFT JOIN","RIGHT JOIN","FULL JOIN"] },
+        { label:"Aggregations", children:["COUNT","SUM","AVG","MIN","MAX"] },
+        { label:"Advanced", children:["Subqueries","CTE","Views","Indexes","Transactions","Normalization","ACID"] },
+        "Practice schema: users, orders, products, order_items, payments"
+      ]},
+      { type:'note', text:"Be able to explain relationships among the tables." }
+    ]},
+    { id:"m2w7", title:"Week 7 — JDBC", blocks:[
+      { type:'topics', items:["JDBC architecture","Connection","Driver","Statement","PreparedStatement","ResultSet","Transactions","Connection pooling","DAO pattern"] },
+      { type:'para', text:"Understand the vertical flow:" },
+      { type:'diagram', text:"Java Application\n     ↓\n    JDBC\n     ↓\n  Database" }
+    ]},
+    { id:"m2w8", title:"Week 8 — Maven + Git", blocks:[
+      { type:'topics', items:[
+        { label:"Maven", children:["pom.xml","Dependencies","Lifecycle","Plugins","Build","Package","Test","Profiles"] },
+        { label:"Git", children:["git init","git add","git commit","git branch","git merge","git rebase","git pull","git push","git fetch","git stash","git log"] },
+        { label:"Also", children:[".gitignore","README","GitHub workflow","Pull requests"] }
+      ]}
+    ]}
+  ],
+  projectBlocks:[
+    { type:'diagram', text:"Java\n │\n ├── Controller\n ├── Service\n ├── DAO\n │\n └── JDBC\n     │\n     ▼\n   MySQL" },
+    { type:'topics', items:[
+      { label:"Features", children:["User registration","Login","Account/product management","Transactions","Search","Pagination","Database persistence"] }
+    ]}
+  ],
+  done:["Design SQL schemas","Write joins","Use JDBC","Implement DAO","Use Maven","Work with Git"]
+},
+{
+  num:3, title:"REST + Spring Core + Hibernate", project:"Spring fundamentals",
+  goal:"Begin serious backend development.",
+  weeks:[
+    { id:"m3w9", title:"Week 9 — HTTP + REST", blocks:[
+      { type:'topics', items:[
+        { label:"HTTP", children:["Request","Response","Headers","Body","Status codes","Cookies","Sessions"] },
+        { label:"REST", children:["GET","POST","PUT","PATCH","DELETE"] },
+        { label:"Examples", children:["GET /users","GET /users/10","POST /users","PUT /users/10","DELETE /users/10"] },
+        { label:"Also", children:["Path variables","Query parameters","Request body","JSON","DTOs"] }
+      ]}
+    ]},
+    { id:"m3w10", title:"Week 10 — Spring Core", blocks:[
+      { type:'topics', items:[
+        { label:"Core", children:["IoC","Dependency Injection","Beans","ApplicationContext","Component scanning"] },
+        { label:"Annotations", children:["@Component","@Service","@Repository","@Controller","@Autowired","@Configuration","@Bean"] }
+      ]},
+      { type:'note', text:"Understand that Spring manages services as beans through its container instead of manually creating every object." }
+    ]},
+    { id:"m3w11", title:"Week 11 — Hibernate/JPA", blocks:[
+      { type:'topics', items:[
+        { label:"ORM", children:["Entity","Persistence context","EntityManager","JPQL","Relationships"] },
+        { label:"Relationship annotations", children:["@OneToOne","@OneToMany","@ManyToOne","@ManyToMany"] },
+        { label:"Fetching & transactions", children:["Lazy loading","Eager loading","Cascade","Fetch type","N+1 problem","Transactions"] }
+      ]}
+    ]},
+    { id:"m3w12", title:"Week 12 — Build REST API", blocks:[
+      { type:'topics', items:["Combine Spring + Hibernate + MySQL + REST"] },
+      { type:'diagram', text:"Controller\n   ↓\n Service\n   ↓\nRepository\n   ↓\nDatabase" },
+      { type:'topics', items:[
+        { label:"Introduce", children:["DTO","Mapper","Global exception handling","Validation","Pagination","Sorting"] }
+      ]}
+    ]}
+  ],
+  projectBlocks:[
+    { type:'topics', items:[
+      { label:"Focus", children:["Combine Spring + Hibernate + MySQL + REST","Controller → Service → Repository → Database layering"] }
+    ]}
+  ],
+  done:["Explain REST","Build REST APIs","Explain DI/IoC","Use Spring Core","Use Hibernate/JPA"]
+},
+{
+  num:4, title:"Spring Boot + JPA", project:"E-commerce API",
+  goal:"Become productive with Spring Boot and build a complete backend.",
+  weeks:[
+    { id:"m4w13", title:"Week 13 — Spring Boot", blocks:[
+      { type:'topics', items:["Starters","Auto configuration","Application properties","Profiles","Configuration","Embedded server","Actuator"] },
+      { type:'note', text:"Learn standard project structure: src/main/java and src/main/resources/application.properties" }
+    ]},
+    { id:"m4w14", title:"Week 14 — Spring Data JPA", blocks:[
+      { type:'topics', items:["JpaRepository","Derived queries","Custom queries","JPQL","Native queries","Pagination","Sorting","Specifications"] }
+    ]},
+    { id:"m4w15", title:"Week 15 — Production API practices", blocks:[
+      { type:'topics', items:["DTOs","Validation","Exception handling","Logging","API response structure","Pagination","Filtering","Sorting"] },
+      { type:'note', text:"Learn Swagger/OpenAPI." }
+    ]},
+    { id:"m4w16", title:"Week 16 — E-commerce Backend", blocks:[
+      { type:'diagram', text:"Client\n   ↓\nREST API\n   ↓\nController\n   ↓\n Service\n   ↓\nRepository\n   ↓\n MySQL" },
+      { type:'topics', items:[
+        { label:"User", children:["Registration","Login","Profile"] },
+        { label:"Product", children:["Create","Update","Delete","Search","Filter","Pagination"] },
+        { label:"Cart", children:["Add product","Remove product","Update quantity"] },
+        { label:"Order", children:["Create order","Order history","Order status"] },
+        { label:"Admin", children:["Product management","User management","Order management"] }
+      ]}
+    ]}
+  ],
+  projectBlocks:[
+    { type:'topics', items:[
+      { label:"Deliverable", children:["Complete E-commerce API","User, Product, Cart, Order, Admin flows"] }
+    ]}
+  ],
+  done:["Build a complete CRUD backend","Use DTOs","Validate requests","Handle exceptions","Implement pagination","Document APIs"]
+},
+{
+  num:5, title:"Security + JWT + OAuth2 + Testing", project:"Production backend",
+  goal:"Become a serious backend candidate by learning security and testing.",
+  weeks:[
+    { id:"m5w17", title:"Week 17 — Spring Security", blocks:[
+      { type:'topics', items:["Authentication","Authorization","Filters","SecurityContext","Password hashing","BCrypt","Roles","Authorities"] },
+      { type:'diagram', text:"Request\n   ↓\nSecurity Filter\n   ↓\nAuthentication\n   ↓\nAuthorization\n   ↓\nController" }
+    ]},
+    { id:"m5w18", title:"Week 18 — JWT", blocks:[
+      { type:'para', text:"Login → Validate credentials → Generate JWT → Client stores token → Request + JWT → Filter → Validate JWT → Controller" },
+      { type:'diagram', text:"Login\n   ↓\nValidate credentials\n   ↓\nGenerate JWT\n   ↓\nClient stores token\n   ↓\nRequest + JWT\n   ↓\nFilter\n   ↓\nValidate JWT\n   ↓\nController" },
+      { type:'topics', items:["Implement ROLE_USER and ROLE_ADMIN"] }
+    ]},
+    { id:"m5w19", title:"Week 19 — OAuth2", blocks:[
+      { type:'topics', items:["OAuth2","Resource server","Authorization server","OpenID Connect","Google/GitHub login concept"] },
+      { type:'note', text:"Goal: Understand architecture and implement a basic OAuth2 login; do not try to become a security expert in one week." }
+    ]},
+    { id:"m5w20", title:"Week 20 — Testing", blocks:[
+      { type:'topics', items:[
+        { label:"JUnit", children:["Unit tests","Assertions","Test lifecycle"] },
+        { label:"Mockito", children:["Mock","When","Verify"] },
+        { label:"Spring Boot Testing", children:["@SpringBootTest","@WebMvcTest","Integration tests"] },
+        "Test Controller, Service, Repository, and Security"
+      ]},
+      { type:'note', text:"Target: 60–70% meaningful test coverage rather than chasing 100%." }
+    ]}
+  ],
+  projectBlocks:[
+    { type:'topics', items:[
+      { label:"Upgrade with", children:["JWT Authentication","Role-based authorization","OAuth2","Validation","Exception handling","JUnit","Mockito","Integration testing","Swagger"] }
+    ]},
+    { type:'note', text:"This becomes a legitimate portfolio project." }
+  ],
+  done:["Implement JWT","Implement role-based security","Explain OAuth2","Write unit tests","Write integration tests"]
+},
+{
+  num:6, title:"Docker + Redis + MongoDB + AWS", project:"Deployed backend",
+  goal:"Move from 'I can build backend' to 'I can run backend.'",
+  weeks:[
+    { id:"m6w21", title:"Week 21 — Docker", blocks:[
+      { type:'topics', items:["Images","Containers","Dockerfile","Volumes","Networks","Ports","Environment variables","Docker Compose"] },
+      { type:'note', text:"Containerize Spring Boot + MySQL + Redis using docker-compose.yml" }
+    ]},
+    { id:"m6w22", title:"Week 22 — Redis", blocks:[
+      { type:'topics', items:[
+        "Cache","Key-value storage","TTL","Cache invalidation","Redis data types",
+        { label:"Use caching for", children:["Product catalogue","Frequently accessed data","Sessions/rate limiting concepts"] }
+      ]},
+      { type:'diagram', text:"Request\n   ↓\n Redis\n   ↓\nCache hit?\n ├── YES → return\n └── NO\n      ↓\n   Database\n      ↓\n    Redis" }
+    ]},
+    { id:"m6w23", title:"Week 23 — MongoDB", blocks:[
+      { type:'note', text:"Understand SQL for relational transactional data and MongoDB for flexible/document-oriented data." },
+      { type:'topics', items:["Documents","Collections","BSON","CRUD","Indexes","Aggregation","Embedded documents","References"] },
+      { type:'note', text:"Build one small Spring Boot + MongoDB API." }
+    ]},
+    { id:"m6w24", title:"Week 24 — AWS", blocks:[
+      { type:'topics', items:["EC2","IAM","S3","RDS","VPC basics","Security groups","CloudWatch"] },
+      { type:'para', text:"Deploy Spring Boot application. Target architecture:" },
+      { type:'diagram', text:"Internet\n   ↓\n  AWS\n   ↓\n  EC2\n   ↓\n Docker\n   ↓\nSpring Boot\n   ↓\n  RDS" }
+    ]}
+  ],
+  projectBlocks:[
+    { type:'topics', items:[
+      { label:"Stack", children:["Spring Boot","Docker","AWS","MySQL/RDS","Redis"] }
+    ]},
+    { type:'note', text:'Be able to give someone a URL and say: "This is my backend running in the cloud."' }
+  ],
+  done:["Dockerize your application","Use Redis","Work with MongoDB","Deploy to AWS","Debug a Linux server"]
+},
+{
+  num:7, title:"Spring AI + RAG + Microservices", project:"AI backend",
+  goal:"Become a backend engineer who can integrate AI into production systems. AI is an extension of backend skills, not a replacement for fundamentals.",
+  weeks:[
+    { id:"m7w25", title:"Week 25 — Spring AI", blocks:[
+      { type:'topics', items:["LLM APIs","Prompting","Chat models","Embeddings","Structured output","Function/tool calling","Model configuration"] },
+      { type:'note', text:"Build: Spring Boot → LLM → REST API" }
+    ]},
+    { id:"m7w26", title:"Week 26 — RAG", blocks:[
+      { type:'para', text:"Documents → Chunking → Embeddings → Vector Database → Similarity Search → Relevant Context → LLM → Answer" },
+      { type:'diagram', text:"Documents\n   ↓\nChunking\n   ↓\nEmbeddings\n   ↓\nVector Database\n   ↓\nSimilarity Search\n   ↓\nRelevant Context\n   ↓\n   LLM\n   ↓\n Answer" },
+      { type:'topics', items:["Embeddings","Vector databases","Chunking","Retrieval","Similarity search","Prompt augmentation"] },
+      { type:'note', text:'Build AI Document Assistant: upload PDF/TXT/DOC and ask questions such as "What is the refund policy?"' }
+    ]},
+    { id:"m7w27", title:"Week 27 — Microservices", blocks:[
+      { type:'note', text:"First understand why microservices exist. Do not simply convert everything into microservices." },
+      { type:'topics', items:["Monolith","Modular monolith","Microservices","Service discovery","API Gateway","Configuration server","Inter-service communication","Resilience","Circuit breakers"] },
+      { type:'diagram', text:"      API Gateway\n           |\n  ┌────────┼────────┐\n  ↓        ↓        ↓\n User   Product    Order\nService  Service   Service\n  ↓        ↓        ↓\n DB       DB        DB" },
+      { type:'note', text:"Do not create 15 services. 4–5 well-designed services are enough." }
+    ]},
+    { id:"m7w28", title:"Week 28 — Microservices Project", blocks:[
+      { type:'para', text:"Take the e-commerce backend and split it logically." },
+      { type:'topics', items:["API Gateway","User Service","Product Service","Order Service","Payment Service","Notification Service"] },
+      { type:'note', text:"Keep service boundaries understandable and justified." }
+    ]}
+  ],
+  projectBlocks:[
+    { type:'para', text:"AI-powered microservice backend — example: AI E-commerce Assistant." },
+    { type:'para', text:'User asks: "Find me a laptop under ₹60,000 suitable for programming."' },
+    { type:'diagram', text:"  User\n   ↓\nAPI Gateway\n   ↓\nAI Service\n   ↓\nProduct Service\n   ↓\n Database\n   ↓\nAI Response" }
+  ],
+  done:["Integrate an LLM","Implement embeddings","Build RAG","Explain vector databases","Design microservices","Implement service-to-service communication"]
+},
+{
+  num:8, title:"Kafka + Linux + Jenkins + Terraform", project:"Production AI system",
+  goal:"Learn the production/infrastructure layer and bring everything together.",
+  weeks:[
+    { id:"m8w29", title:"Week 29 — Linux", blocks:[
+      { type:'topics', items:[
+        { label:"Practical commands", children:["ls","cd","pwd","mkdir","rm","cp","mv","cat","grep","find","chmod","chown","ps","top","kill","curl","wget","ssh","scp"] },
+        { label:"Concepts", children:["Processes","Ports","Environment variables","Logs","Permissions","SSH","Services"] }
+      ]},
+      { type:'note', text:"Be comfortable connecting to a Linux server." }
+    ]},
+    { id:"m8w30", title:"Week 30 — Kafka", blocks:[
+      { type:'para', text:"Producer → Kafka Topic → Partition → Consumer" },
+      { type:'diagram', text:"Producer\n   ↓\nKafka Topic\n   ↓\nPartition\n   ↓\nConsumer" },
+      { type:'topics', items:["Broker","Topic","Partition","Offset","Producer","Consumer","Consumer group","Replication","Message ordering"] },
+      { type:'note', text:"Build: Order Service → Kafka → Notification Service" },
+      { type:'diagram', text:"Order Service\n    ↓\n   Kafka\n    ↓\nNotification Service" },
+      { type:'para', text:"Order Created → Kafka Event → Email Service → Notification" },
+      { type:'note', text:"Goal: learn event-driven architecture." }
+    ]},
+    { id:"m8w31", title:"Week 31 — Jenkins / CI-CD", blocks:[
+      { type:'para', text:"Developer → GitHub → Jenkins → Build → Test → Docker Image → Deploy" },
+      { type:'diagram', text:"Developer\n   ↓\n GitHub\n   ↓\nJenkins\n   ↓\n Build\n   ↓\n  Test\n   ↓\nDocker Image\n   ↓\n Deploy" },
+      { type:'topics', items:[
+        { label:"Pipeline stages", children:["Checkout","Build","Test","Package","Docker Build","Deploy"] }
+      ]},
+      { type:'note', text:"Understand CI/CD even if you do not become a DevOps engineer." }
+    ]},
+    { id:"m8w32", title:"Week 32 — Terraform + Final System", blocks:[
+      { type:'topics', items:["Infrastructure as Code","Providers","Resources","Variables","Outputs","State","Modules"] },
+      { type:'note', text:"Use Terraform to provision basic AWS infrastructure." }
+    ]}
+  ],
+  projectBlocks:[
+    { type:'para', text:"Bring Kafka, Linux, Jenkins and Terraform together into the final Production AI System — see the Final Project section below for the full architecture." }
+  ],
+  done:["Explain Kafka","Build event-driven workflows","Use Linux comfortably","Create Jenkins pipelines","Understand Terraform","Deploy a production-style system"]
+}
+];
+
+/* ============================================================
+   STATE / STORAGE
+   ============================================================ */
+const STORAGE_KEY = "roadmap-progress";
+let state = {};
+
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    state = res && res.value ? JSON.parse(res.value) : {};
+  }catch(e){ state = {}; }
+}
+async function saveState(){
+  try{ await window.storage.set(STORAGE_KEY, JSON.stringify(state), false); }
+  catch(e){ console.error("Storage error", e); }
+}
+function isDone(id){ return !!state[id]; }
+async function toggle(id){
+  state[id] = !state[id];
+  await saveState();
+  renderAll();
+}
+window.toggle = toggle;
+
+/* ============================================================
+   TREE RENDER + ID COLLECTION
+   ============================================================ */
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Renders a flat/nested list of nodes into checkable tree HTML.
+function renderTree(nodes, idPrefix){
+  return `<div class="tree">` + nodes.map((node, i) => renderNode(node, idPrefix + '-' + i)).join('') + `</div>`;
+}
+function renderNode(node, id){
+  if (typeof node === 'string') {
+    const on = isDone(id) ? 'on' : '';
+    return `<div class="mini-item leaf ${on}" data-id="${id}" onclick="toggle('${id}')"><div class="box"></div><span>${escapeHtml(node)}</span></div>`;
+  }
+  const on = isDone(id) ? 'on' : '';
+  const childrenHtml = node.children && node.children.length
+    ? `<div class="tree nested">` + node.children.map((c,ci)=>renderNode(c, id+'-'+ci)).join('') + `</div>`
+    : '';
+  return `<div class="mini-item group ${on}" data-id="${id}" onclick="toggle('${id}')"><div class="box"></div><span>${escapeHtml(node.label)}</span></div>${childrenHtml}`;
+}
+
+// Collects every checkable id from a node list (leaf + group ids), matching renderTree's id scheme.
+function collectTreeIds(nodes, idPrefix, out){
+  nodes.forEach((node, i) => {
+    const id = idPrefix + '-' + i;
+    out.push(id);
+    if (typeof node !== 'string' && node.children && node.children.length){
+      collectTreeIds(node.children, id, out);
+    }
+  });
+}
+
+function renderBlocks(blocks, idPrefix){
+  return blocks.map((b, bi) => {
+    if (b.type === 'topics') return renderTree(b.items, idPrefix + '-t' + bi);
+    if (b.type === 'diagram') return `<pre class="diagram">${escapeHtml(b.text)}</pre>`;
+    if (b.type === 'note') return `<p class="note">${b.text}</p>`;
+    if (b.type === 'para') return `<p>${b.text}</p>`;
+    return '';
+  }).join('');
+}
+function collectBlockIds(blocks, idPrefix, out){
+  blocks.forEach((b, bi) => {
+    if (b.type === 'topics') collectTreeIds(b.items, idPrefix + '-t' + bi, out);
+  });
+}
+
+/* ============================================================
+   SECTION RENDERERS
+   ============================================================ */
+function renderTargets(){
+  document.getElementById('list-target').innerHTML = finalTargets.map((t,i)=>renderNode(t, 'target-'+i)).join('');
+  const ids = []; collectTreeIds(finalTargets, 'target', ids);
+  const done = ids.filter(isDone).length;
+  document.getElementById('prog-target').textContent = `${done}/${ids.length}`;
+}
+
+function renderDsa(){
+  document.getElementById('dsaGrid').innerHTML = dsaPhases.map(ph => `
+    <div class="card">
+      <div class="card-title"><span class="kicker">${ph.range}</span><h3>${ph.range.split('—')[1]?.trim() || ph.range}</h3></div>
+      <div class="tree">${ph.items.map((it,i)=>renderNode(it, 'dsa-'+ph.id+'-'+i)).join('')}</div>
+    </div>`).join('');
+  let done=0, total=0;
+  dsaPhases.forEach(ph=>ph.items.forEach((_,i)=>{ total++; if(isDone('dsa-'+ph.id+'-'+i)) done++; }));
+  document.getElementById('prog-dsa').textContent = `${done}/${total}`;
+}
+
+function renderKnowledge(){
+  document.getElementById('knowledgeGrid').innerHTML = knowledgeCats.map(k => `
+    <div class="card">
+      <div class="card-title"><h3>${k.cat}</h3></div>
+      <div class="tree">${k.items.map((it,i)=>renderNode(it, 'know-'+k.id+'-'+i)).join('')}</div>
+    </div>`).join('');
+  let done=0, total=0;
+  knowledgeCats.forEach(k=>k.items.forEach((_,i)=>{ total++; if(isDone('know-'+k.id+'-'+i)) done++; }));
+  document.getElementById('prog-knowledge').textContent = `${done}/${total}`;
+}
+
+function renderProjects(){
+  document.getElementById('projectGrid').innerHTML = projectStrategy.map(p => `
+    <div class="card">
+      <div class="card-title"><span class="kicker">Project ${p.n} — ${p.stack}</span><h3>${p.title}</h3></div>
+      <p>${p.tech}</p>
+    </div>`).join('');
+}
+
+function renderTiers(){
+  document.getElementById('list-tier1').innerHTML = priorityTiers.tier1.map((t,i)=>renderNode(t,'tier1-'+i)).join('');
+  document.getElementById('list-tier2').innerHTML = priorityTiers.tier2.map((t,i)=>renderNode(t,'tier2-'+i)).join('');
+  document.getElementById('list-tier3').innerHTML = priorityTiers.tier3.map((t,i)=>renderNode(t,'tier3-'+i)).join('');
+  let done=0, total=0;
+  ['tier1','tier2','tier3'].forEach(tier=>{
+    priorityTiers[tier].forEach((_,i)=>{ total++; if(isDone(tier+'-'+i)) done++; });
+  });
+  document.getElementById('prog-priority').textContent = `${done}/${total}`;
+}
+
+function monthCompletion(m){
+  const ids = ['m'+m.num+'-proj', ...m.done.map((_,i)=>'m'+m.num+'-done-'+i)];
+  ids.push(...m.weeks.map(w=>w.id));
+  m.weeks.forEach(w => collectBlockIds(w.blocks, w.id, ids));
+  collectBlockIds(m.projectBlocks, 'm'+m.num+'-proj', ids);
+  const done = ids.filter(isDone).length;
+  return { done, total: ids.length };
+}
+
+function renderMonths(){
+  const container = document.getElementById('monthsContainer');
+  container.innerHTML = months.map(m => {
+    const {done,total} = monthCompletion(m);
+
+    const weeksHtml = m.weeks.map(w => `
+      <div class="card ${isDone(w.id)?'done':''}">
+        <div class="card-top">
+          <div class="card-title"><span class="kicker">Month ${m.num}</span><h3>${w.title}</h3></div>
+          ${toggleBtn(w.id)}
+        </div>
+        ${renderBlocks(w.blocks, w.id)}
+      </div>`).join('');
+
+    const projId = 'm'+m.num+'-proj';
+    const projHtml = `
+      <div class="card ${isDone(projId)?'done':''}">
+        <div class="card-top">
+          <div class="card-title"><span class="kicker">Month ${m.num} Deliverable</span><h3>${m.project}</h3></div>
+          ${toggleBtn(projId)}
+        </div>
+        ${renderBlocks(m.projectBlocks, projId)}
+      </div>`;
+
+    const doneHtml = `
+      <div class="card">
+        <div class="card-title"><span class="kicker">Checklist</span><h3>Month ${m.num} — DONE Criteria</h3></div>
+        <div class="tree">${m.done.map((d,i)=>renderNode(d, 'm'+m.num+'-done-'+i)).join('')}</div>
+      </div>`;
+
+    return `
+      <section class="section" id="month-${m.num}">
+        <div class="section-head">
+          <h2><span class="num">${String(m.num).padStart(2,'0')}</span>Month ${m.num} — ${m.title}</h2>
+          <span class="section-progress">${done}/${total} complete</span>
+        </div>
+        <p class="section-goal"><b>Goal.</b> ${m.goal}</p>
+        ${weeksHtml}
+        ${projHtml}
+        ${doneHtml}
+      </section>`;
+  }).join('');
+}
+
+function toggleBtn(id){
+  const on = isDone(id);
+  return `<button class="toggle-btn ${on?'on':''}" data-id="${id}" onclick="toggle('${id}')">
+    <span class="box"></span>${on ? 'Completed' : 'Mark complete'}
+  </button>`;
+}
+
+function renderNav(){
+  const nav = document.getElementById('navList');
+  let html = `<a class="navlink" href="#top"><span class="dot"></span>Overview</a>`;
+  months.forEach(m=>{
+    const {done,total} = monthCompletion(m);
+    const cls = done===total ? 'done' : (done>0 ? 'partial' : '');
+    html += `<a class="navlink" href="#month-${m.num}"><span class="dot ${cls}"></span>Month ${m.num}<span class="pct">${done}/${total}</span></a>`;
+  });
+  html += `<a class="navlink" href="#sec-endstate"><span class="dot"></span>End State</a>`;
+  nav.innerHTML = html;
+}
+
+function renderProgress(){
+  let done=0, total=0;
+
+  const targetIds = []; collectTreeIds(finalTargets, 'target', targetIds);
+  total += targetIds.length; done += targetIds.filter(isDone).length;
+
+  months.forEach(m=>{ const c = monthCompletion(m); done+=c.done; total+=c.total; });
+
+  dsaPhases.forEach(ph=>ph.items.forEach((_,i)=>{ total++; if(isDone('dsa-'+ph.id+'-'+i)) done++; }));
+  knowledgeCats.forEach(k=>k.items.forEach((_,i)=>{ total++; if(isDone('know-'+k.id+'-'+i)) done++; }));
+  ['tier1','tier2','tier3'].forEach(tier=>{
+    priorityTiers[tier].forEach((_,i)=>{ total++; if(isDone(tier+'-'+i)) done++; });
+  });
+
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('statItems').textContent = `${done}/${total}`;
+  document.getElementById('statPct').textContent = `${pct}%`;
+  document.getElementById('sidebarPct').textContent = `${pct}%`;
+
+  const monthsDone = months.filter(m=>{ const c=monthCompletion(m); return c.done===c.total; }).length;
+  document.getElementById('statMonths').textContent = `${monthsDone}/8`;
+
+  const fillH = pct/100 * 62;
+  const heroFill = document.getElementById('heroBrewFill');
+  heroFill.setAttribute('y', 88 - fillH);
+  heroFill.setAttribute('height', fillH);
+  const sideFillH = pct/100 * 52;
+  const sideFill = document.getElementById('sideBrewFill');
+  sideFill.setAttribute('y', 80 - sideFillH);
+  sideFill.setAttribute('height', sideFillH);
+}
+
+function renderAll(){
+  renderTargets();
+  renderMonths();
+  renderDsa();
+  renderKnowledge();
+  renderProjects();
+  renderTiers();
+  renderNav();
+  renderProgress();
+}
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(confirm('Reset all progress? This cannot be undone.')){
+    state = {};
+    await saveState();
+    renderAll();
+  }
+});
+
+(async function init(){
+  await loadState();
+  renderAll();
+})();
+</script>
+</body>
+</html>
