@@ -792,12 +792,24 @@ let state = {};
 
 async function loadState(){
   try{
-    const res = await window.storage.get(STORAGE_KEY, false);
-    state = res && res.value ? JSON.parse(res.value) : {};
+    if(window.storage && typeof window.storage.get === 'function'){
+      const res = await window.storage.get(STORAGE_KEY, false);
+      state = res && res.value ? JSON.parse(res.value) : {};
+      return;
+    }
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    state = saved ? JSON.parse(saved) : {};
   }catch(e){ state = {}; }
 }
 async function saveState(){
-  try{ await window.storage.set(STORAGE_KEY, JSON.stringify(state), false); }
+  try{
+    const serialized = JSON.stringify(state);
+    if(window.storage && typeof window.storage.set === 'function'){
+      await window.storage.set(STORAGE_KEY, serialized, false);
+      return;
+    }
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+  }
   catch(e){ console.error("Storage error", e); }
 }
 function isDone(id){ return !!state[id]; }
